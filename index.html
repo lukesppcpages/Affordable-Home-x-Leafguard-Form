@@ -39,7 +39,7 @@
     .m-subline{font-size:19px;font-weight:800;color:#fff;margin-top:14px;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.4)}
     .m-subline .amt{color:var(--orange)}
     .zip-card{margin-top:22px}
-    .zip-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px 24px 24px;width:100%;max-width:440px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+    .zip-card{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px 24px 24px;width:100%;max-width:440px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
     .zip-card-label{font-size:14px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:14px;text-align:center}
     .zip-input-row{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
     .zip-input{width:100%;height:60px;background:rgba(255,255,255,.95);border:2px solid transparent;border-radius:14px;padding:0 20px;font-size:26px;font-weight:700;font-family:'Inter',sans-serif;color:var(--g900);text-align:center;letter-spacing:6px;outline:none;-webkit-appearance:none;transition:all .2s}
@@ -211,6 +211,18 @@
     .dh-zip-meta i{color:var(--orange)}
     .dh-zip-desc{margin-top:18px;font-size:14px;color:rgba(255,255,255,.78);line-height:1.7}
     .dh-zip-desc strong{color:#fff;font-weight:700}
+    .pii-form{text-align:left}
+    .pii-field-row{display:flex;gap:10px}
+    .pii-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;flex:1;min-width:0}
+    .pii-field label{font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
+    .pii-field input{padding:12px 14px;font-size:14px;font-family:'Inter',sans-serif;border:1.5px solid rgba(255,255,255,.2);border-radius:10px;color:var(--g900);background:rgba(255,255,255,.95);outline:none;transition:border-color .15s;width:100%}
+    .pii-field input:focus{border-color:var(--orange)}
+    .pii-field input.error{border-color:#ef4444}
+    .pii-field-error{font-size:11px;color:#ffb4b4;margin-top:1px;display:none}
+    .pii-field-error.visible{display:block}
+    .pii-submit-btn{margin-top:4px}
+    .pii-form-err{display:none;text-align:center;font-size:12px;color:#ffb4b4;font-weight:600;margin-top:8px}
+    .pii-form-err.show{display:block}
     @media (max-width:767px){.steps-grid{grid-template-columns:1fr;gap:32px}.benefits-grid,.why-features{grid-template-columns:1fr}.product-image-wrap{flex:none;width:240px}.problem-grid{grid-template-columns:1fr;gap:28px}.problem-img{order:-1}}
     @media (max-width:540px){.gallery-grid{grid-template-columns:1fr}}
   </style>
@@ -236,13 +248,52 @@
       </div>
       <div class="dh-zip-card" id="d1-zip-card">
         <h3>See How Much You Could Save Today!</h3>
-        <input class="dh-zip-input" id="d1-zip" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Enter zip code" autocomplete="postal-code">
-        <button class="dh-zip-btn" id="d1-zip-btn" onclick="goToForm()"><i class="fas fa-lock"></i> Get Your Free Quote</button>
+        <form class="pii-form" id="pii-d" onsubmit="return false;">
+          <div class="pii-field-row">
+            <div class="pii-field">
+              <label for="d-first-name">First Name</label>
+              <input type="text" id="d-first-name" placeholder="Jane" autocomplete="given-name">
+              <span class="pii-field-error" id="err-d-first-name">Required</span>
+            </div>
+            <div class="pii-field">
+              <label for="d-last-name">Last Name</label>
+              <input type="text" id="d-last-name" placeholder="Smith" autocomplete="family-name">
+              <span class="pii-field-error" id="err-d-last-name">Required</span>
+            </div>
+          </div>
+          <div class="pii-field-row">
+            <div class="pii-field">
+              <label for="d-email">Email</label>
+              <input type="email" id="d-email" placeholder="jane@example.com" autocomplete="email">
+              <span class="pii-field-error" id="err-d-email">Enter a valid email</span>
+            </div>
+            <div class="pii-field">
+              <label for="d-phone">Phone</label>
+              <input type="tel" id="d-phone" placeholder="(555) 555-5555" maxlength="14" autocomplete="tel">
+              <span class="pii-field-error" id="err-d-phone">Enter a valid phone</span>
+            </div>
+          </div>
+          <div class="pii-field-row">
+            <div class="pii-field" style="flex:2">
+              <label for="d-address">Address</label>
+              <input type="text" id="d-address" placeholder="123 Main St" autocomplete="street-address">
+              <span class="pii-field-error" id="err-d-address">Required</span>
+            </div>
+            <div class="pii-field">
+              <label for="d-zip">Zip Code</label>
+              <input type="tel" id="d-zip" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Zip" autocomplete="postal-code">
+              <span class="pii-field-error" id="err-d-zip">Invalid zip</span>
+            </div>
+          </div>
+          <input type="hidden" id="d-city">
+          <input type="hidden" id="d-state">
+          <button type="button" class="dh-zip-btn pii-submit-btn" id="d-submit-btn" onclick="submitPiiForm('d')"><i class="fas fa-lock"></i> Get FREE Quote</button>
+        </form>
         <div class="dh-zip-meta">
           <div><i class="fas fa-clock"></i> Takes 30 seconds &mdash; No obligation</div>
           <div><i class="fas fa-gift"></i> Free no-obligation estimate with every inquiry</div>
         </div>
-        <div class="zip-err" id="d1-zip-err">Please enter a valid 5-digit zip code.</div>
+        <div class="pii-form-err" id="d-form-err">Please complete all fields correctly.</div>
       </div>
     </div>
   </section>
@@ -257,13 +308,50 @@
       <div class="m-subline">Get <span class="amt">75% Off</span> Installation + <span class="amt">$200 Off</span></div>
       <div class="zip-card" id="zip-card">
         <div class="zip-card-label">See How Much You Could Save Today!</div>
-        <div class="zip-input-row">
-          <input class="zip-input" id="p1-zip" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Enter zip code" autocomplete="postal-code">
-          <button class="zip-btn" id="p1-zip-btn" onclick="goToForm()"><i class="fas fa-lock"></i> Get Your Free Quote</button>
-        </div>
+        <form class="pii-form" id="pii-m" onsubmit="return false;">
+          <div class="pii-field-row">
+            <div class="pii-field">
+              <label for="m-first-name">First Name</label>
+              <input type="text" id="m-first-name" placeholder="Jane" autocomplete="given-name">
+              <span class="pii-field-error" id="err-m-first-name">Required</span>
+            </div>
+            <div class="pii-field">
+              <label for="m-last-name">Last Name</label>
+              <input type="text" id="m-last-name" placeholder="Smith" autocomplete="family-name">
+              <span class="pii-field-error" id="err-m-last-name">Required</span>
+            </div>
+          </div>
+          <div class="pii-field-row">
+            <div class="pii-field">
+              <label for="m-email">Email</label>
+              <input type="email" id="m-email" placeholder="jane@example.com" autocomplete="email">
+              <span class="pii-field-error" id="err-m-email">Enter a valid email</span>
+            </div>
+            <div class="pii-field">
+              <label for="m-phone">Phone</label>
+              <input type="tel" id="m-phone" placeholder="(555) 555-5555" maxlength="14" autocomplete="tel">
+              <span class="pii-field-error" id="err-m-phone">Enter a valid phone</span>
+            </div>
+          </div>
+          <div class="pii-field-row">
+            <div class="pii-field" style="flex:2">
+              <label for="m-address">Address</label>
+              <input type="text" id="m-address" placeholder="123 Main St" autocomplete="street-address">
+              <span class="pii-field-error" id="err-m-address">Required</span>
+            </div>
+            <div class="pii-field">
+              <label for="m-zip">Zip Code</label>
+              <input type="tel" id="m-zip" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Zip" autocomplete="postal-code">
+              <span class="pii-field-error" id="err-m-zip">Invalid zip</span>
+            </div>
+          </div>
+          <input type="hidden" id="m-city">
+          <input type="hidden" id="m-state">
+          <button type="button" class="zip-btn pii-submit-btn" id="m-submit-btn" onclick="submitPiiForm('m')"><i class="fas fa-lock"></i> Get FREE Quote</button>
+        </form>
         <div class="zip-step"><i class="fas fa-clock"></i> Takes 30 seconds &mdash; No obligation</div>
         <div class="zip-microcopy"><i class="fas fa-gift"></i> Free no-obligation estimate with every inquiry</div>
-        <div class="zip-err" id="p1-zip-err">Please enter a valid 5-digit zip code.</div>
+        <div class="pii-form-err" id="m-form-err">Please complete all fields correctly.</div>
       </div>
     </div>
   </section>
@@ -531,42 +619,12 @@
 </script>
 
 <script>
-(function(){
-  var params = new URLSearchParams(window.location.search);
-  var trackingKeys = ['pubid','s1','s2','s3','transid','ckmreqid','ckmat','cid'];
-  trackingKeys.forEach(function(k){
-    var v = params.get(k);
-    if(v !== null) sessionStorage.setItem('ah_'+k, v);
-  });
-})();
-
-function buildFormUrl(zip) {
-  var u = new URL('./form.html', window.location.href);
-  new URLSearchParams(window.location.search).forEach(function(v,k){ u.searchParams.set(k,v); });
-  ['pubid','s1','s2','s3','transid','ckmreqid','ckmat','cid'].forEach(function(k){
-    if(!u.searchParams.has(k) || !u.searchParams.get(k)){
-      var stored = sessionStorage.getItem('ah_'+k);
-      if(stored) u.searchParams.set(k, stored);
-    }
-  });
-  if(!u.searchParams.get('transid')){
-    var tidEl = document.getElementById('transid');
-    if(tidEl && tidEl.value) u.searchParams.set('transid', tidEl.value);
-  }
-  if(zip && zip.length === 5) u.searchParams.set('zip', zip);
-  return u.toString();
-}
-
 /* ── Which hero is currently on-screen? (desktop vs. mobile variant) ── */
 function isVisible(el){ return !!el && el.offsetParent !== null; }
-function getActiveZipInput(){
-  var m = document.getElementById('p1-zip');
-  if (isVisible(m)) return m;
-  var d = document.getElementById('d1-zip');
-  if (isVisible(d)) return d;
-  return m || d;
+function getActivePrefix(){
+  return isVisible(document.getElementById('pii-m')) ? 'm' : 'd';
 }
-function getActiveZipCard(){
+function getActiveCard(){
   var m = document.getElementById('zip-card');
   if (isVisible(m)) return m;
   var d = document.getElementById('d1-zip-card');
@@ -574,47 +632,128 @@ function getActiveZipCard(){
   return m || d;
 }
 
-(function(){
-  var ids = [
-    {input:'p1-zip', err:'p1-zip-err'},
-    {input:'d1-zip', err:'d1-zip-err'},
-    {input:'p2-zip', err:null}
-  ];
-  ids.forEach(function(cfg){
-    var el = document.getElementById(cfg.input);
-    if(!el) return;
-    el.addEventListener('input', function(){
-      this.value = this.value.replace(/\D/g,'').slice(0,5);
-      if(cfg.err){
-        var err = document.getElementById(cfg.err);
-        if(err && this.value.length === 5) err.classList.remove('show');
-      }
-    });
-    el.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' && this.value.length === 5){
-        if(cfg.input === 'p2-zip') goToFormBottom();
-        else goToForm();
-      }
-    });
-  });
-})();
-
-function goToForm(){
-  var input = getActiveZipInput();
-  var zip = input.value.replace(/\D/g,'').slice(0,5);
-  var errId = (input.id === 'd1-zip') ? 'd1-zip-err' : 'p1-zip-err';
-  if(zip.length !== 5){ document.getElementById(errId).classList.add('show'); input.focus(); return; }
-  window.location.href = buildFormUrl(zip);
+function scrollToZip(){
+  var card = getActiveCard();
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  var prefix = getActivePrefix();
+  setTimeout(function(){ document.getElementById(prefix + '-first-name').focus(); }, 500);
 }
+
+/* ── Bottom-of-page zip field just scrolls up to the real form and hands off the zip ── */
+document.getElementById('p2-zip').addEventListener('input', function(){
+  this.value = this.value.replace(/\D/g,'').slice(0,5);
+});
+document.getElementById('p2-zip').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') goToFormBottom();
+});
 function goToFormBottom(){
   var zip = document.getElementById('p2-zip').value.replace(/\D/g,'').slice(0,5);
-  if(zip.length !== 5){ document.getElementById('p2-zip').focus(); return; }
-  window.location.href = buildFormUrl(zip);
+  var prefix = getActivePrefix();
+  if(zip.length === 5) document.getElementById(prefix + '-zip').value = zip;
+  scrollToZip();
 }
-function scrollToZip(){
-  var card = getActiveZipCard();
-  card.scrollIntoView({behavior:'smooth',block:'center'});
-  setTimeout(function(){ getActiveZipInput().focus(); }, 500);
+
+/* ── Per-form field wiring: phone mask, zip mask + auto city/state lookup ── */
+function attachPiiForm(prefix){
+  var phone = document.getElementById(prefix + '-phone');
+  phone.addEventListener('keyup', function(){
+    var val = this.value.replace(/\D/g,'').substring(0,10);
+    if (val.length >= 7) val = '(' + val.substring(0,3) + ') ' + val.substring(3,6) + '-' + val.substring(6);
+    else if (val.length >= 4) val = '(' + val.substring(0,3) + ') ' + val.substring(3);
+    else if (val.length >= 1) val = '(' + val;
+    this.value = val;
+  });
+
+  var zip = document.getElementById(prefix + '-zip');
+  zip.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').substring(0,5);
+    if(this.value.length === 5) geocodeZip(prefix);
+  });
+}
+['d','m'].forEach(attachPiiForm);
+
+function geocodeZip(prefix){
+  var zip = document.getElementById(prefix + '-zip').value.trim();
+  if (!/^\d{5}$/.test(zip)) return Promise.resolve();
+  var url = 'https://maps.googleapis.com/maps/api/geocode/json?key=AIzaSyB3mPbeHtSKvfOl7C_c6fYzbuwYqDFxK7M&components=country:US|postal_code:' + zip;
+  return fetch(url).then(function(r){ return r.json(); }).then(function(json){
+    if (json.status !== 'OK' || !json.results || !json.results.length) return;
+    json.results[0].address_components.forEach(function(c){
+      if (c.types[0] === 'administrative_area_level_1') document.getElementById(prefix + '-state').value = c.short_name;
+      if (c.types[0] === 'locality' || c.types[0] === 'neighborhood' || c.types[0] === 'administrative_area_level_3') document.getElementById(prefix + '-city').value = c.long_name;
+    });
+  }).catch(function(){});
+}
+
+function showFieldError(prefix, field){ document.getElementById(prefix + '-' + field).classList.add('error'); document.getElementById('err-' + prefix + '-' + field).classList.add('visible'); }
+function clearFieldError(prefix, field){ document.getElementById(prefix + '-' + field).classList.remove('error'); document.getElementById('err-' + prefix + '-' + field).classList.remove('visible'); }
+
+function validatePiiForm(prefix){
+  var valid = true;
+  var firstName = document.getElementById(prefix + '-first-name').value.trim();
+  var lastName  = document.getElementById(prefix + '-last-name').value.trim();
+  var email     = document.getElementById(prefix + '-email').value.trim();
+  var phone     = document.getElementById(prefix + '-phone').value.replace(/\D/g,'');
+  var address   = document.getElementById(prefix + '-address').value.trim();
+  var zip       = document.getElementById(prefix + '-zip').value.trim();
+  var emailRe   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!firstName) { showFieldError(prefix,'first-name'); valid = false; } else clearFieldError(prefix,'first-name');
+  if (!lastName)  { showFieldError(prefix,'last-name'); valid = false; } else clearFieldError(prefix,'last-name');
+  if (!email || !emailRe.test(email)) { showFieldError(prefix,'email'); valid = false; } else clearFieldError(prefix,'email');
+  if (phone.length !== 10) { showFieldError(prefix,'phone'); valid = false; } else clearFieldError(prefix,'phone');
+  if (address.length < 3) { showFieldError(prefix,'address'); valid = false; } else clearFieldError(prefix,'address');
+  if (!/^\d{5}$/.test(zip)) { showFieldError(prefix,'zip'); valid = false; } else clearFieldError(prefix,'zip');
+
+  return valid;
+}
+
+function submitPiiForm(prefix){
+  if (!validatePiiForm(prefix)) {
+    var errEl = document.getElementById(prefix + '-form-err');
+    if (errEl) errEl.classList.add('show');
+    return;
+  }
+  var errEl2 = document.getElementById(prefix + '-form-err');
+  if (errEl2) errEl2.classList.remove('show');
+
+  var btn = document.getElementById(prefix + '-submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Submitting&hellip;';
+
+  var haveGeo = document.getElementById(prefix + '-city').value && document.getElementById(prefix + '-state').value;
+  var ensureGeo = haveGeo ? Promise.resolve() : geocodeZip(prefix);
+
+  Promise.resolve(ensureGeo).then(function(){
+    var params = new URLSearchParams(window.location.search);
+    var tf = document.getElementById('xxTrustedFormCertUrl_0');
+    var payload = {
+      source:      'site',
+      api_key:     '4aG5Y0BIYuWEkfo5Yu4A',
+      fname:       document.getElementById(prefix + '-first-name').value.trim(),
+      lname:       document.getElementById(prefix + '-last-name').value.trim(),
+      email:       document.getElementById(prefix + '-email').value.trim(),
+      phone:       document.getElementById(prefix + '-phone').value.replace(/\D/g,''),
+      address:     document.getElementById(prefix + '-address').value.trim(),
+      city:        document.getElementById(prefix + '-city').value,
+      state:       document.getElementById(prefix + '-state').value,
+      zip:         document.getElementById(prefix + '-zip').value.trim(),
+      landingpage: window.location.href,
+      trustedform: tf ? tf.value : '',
+      transid:     document.getElementById('transid').value,
+      pubid:       params.get('pubid') || '',
+      s1:          params.get('s1') || '',
+      s2:          params.get('s2') || '',
+      s3:          params.get('s3') || '',
+      cid:         params.get('cid') || ''
+    };
+    fetch('https://data.thinxmg.com/webhook/f1a9c7d2-5b3e-4a86-9c14-2e7b8d3f6a05', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(){ window.location.href = 'thank-you.html'; })
+      .catch(function(){ window.location.href = 'thank-you.html'; });
+  });
 }
 
 // Sticky bottom CTA — show once the active hero zip card scrolls out of view,
@@ -638,7 +777,7 @@ function scrollToZip(){
   },{threshold:0}).observe(footer);
   var current = null;
   function bind(){
-    var card = getActiveZipCard();
+    var card = getActiveCard();
     if(card === current) return;
     if(current) zipObserver.unobserve(current);
     if(card){ zipObserver.observe(card); current = card; zipVisible = card.getBoundingClientRect().top < window.innerHeight; update(); }
